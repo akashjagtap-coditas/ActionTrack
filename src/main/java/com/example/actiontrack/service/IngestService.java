@@ -138,7 +138,7 @@ public class IngestService {
 
       IngestReport report =
           new IngestReport(
-              workspace.display(folder) + "/",
+              asTyped(request.folder()),
               workspace.display(dbPath),
               mdRead,
               notes.size(),
@@ -424,6 +424,12 @@ public class IngestService {
   private static IngestReportRepository.Entry toRepo(String kind, IngestReport.Entry e) {
     return new IngestReportRepository.Entry(
         kind, e.code(), e.fileName(), e.lineNo(), e.itemId(), e.message());
+  }
+
+  /** The folder as the user typed it, with one trailing separator (spec §10.2 example). */
+  private static String asTyped(Path folder) {
+    String s = folder.toString();
+    return s.endsWith("/") || s.endsWith("\\") ? s : s + "/";
   }
 
   private static final class Run {

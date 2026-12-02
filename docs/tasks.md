@@ -174,7 +174,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M3 — Date resolver and complete note parse
 
-- [ ] **T-13 DateExpressionGrammar**
+- [x] **T-13 DateExpressionGrammar**
   - Covers: FR-1.10, EC-13, EC-14, spec §5.1
   - Files: `main/resolver/DateExpressionGrammar.java`,
     `test/resolver/DateExpressionGrammarTest.java`
@@ -186,7 +186,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     accepts `Friday.` and `Friday,`.
   - Done when: `mvn test "-Dtest=DateExpressionGrammarTest"` → green.
 
-- [ ] **T-14 MeetingDateParser with file-name fallback** [P]
+- [x] **T-14 MeetingDateParser with file-name fallback** [P]
   - Covers: FR-1.3, EC-26, spec §4.3 (date forms, A-8, A-9)
   - Files: `main/resolver/MeetingDateParser.java`, `test/resolver/MeetingDateParserTest.java`
   - Depends on: T-13
@@ -196,7 +196,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     is flagged as `FILENAME`; no value and no file-name date → none.
   - Done when: `mvn test "-Dtest=MeetingDateParserTest"` → green.
 
-- [ ] **T-15 DueDateResolver** [P]
+- [x] **T-15 DueDateResolver** [P]
   - Covers: FR-1.10, EC-14, EC-15, EC-16, EC-17, EC-18, EC-19, spec §5.3, §5.4, A-11
   - Files: `main/resolver/DueDateResolver.java`, `main/resolver/DueResolution.java`,
     `test/resolver/DueDateResolverTest.java`
@@ -208,7 +208,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     no due; `next sprint` → `Unresolvable`.
   - Done when: `mvn test "-Dtest=DueDateResolverTest"` → green.
 
-- [ ] **T-16 DuePhraseExtractor and task cleanup**
+- [x] **T-16 DuePhraseExtractor and task cleanup**
   - Covers: FR-1.9 (due + task), FR-1.10, EC-12, EC-13, EC-6 (helper text), spec §4.5
     steps 4–6, §5.2
   - Files: `main/parser/DuePhraseExtractor.java`, `test/parser/DuePhraseExtractorTest.java`
@@ -220,7 +220,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     phrase → none (EC-12).
   - Done when: `mvn test "-Dtest=DuePhraseExtractorTest"` → green.
 
-- [ ] **T-17 Complete ParsedNote assembly (incl. NO_DATE)**
+- [x] **T-17 Complete ParsedNote assembly (incl. NO_DATE)**
   - Covers: FR-1.3–FR-1.11, EC-25 (`NO_DATE`), EC-26, EC-27, EC-28, spec §4.1 rule 4
   - Files: `main/parser/ParsedNote.java`, `main/parser/NoteReader.java` (assembly),
     `main/parser/NoteReadResult.java`, `test/parser/ParsedNoteSampleTest.java`
@@ -237,7 +237,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M4 — Identity and deduplication
 
-- [ ] **T-18 PeopleConfigLoader and PeopleDirectory, plus people fixtures** [P]
+- [x] **T-18 PeopleConfigLoader and PeopleDirectory, plus people fixtures** [P]
   - Covers: FR-1.16, FR-4.1, EC-32, EC-36 (load error), spec §6.3, §10.1, A-17, D-8
   - Files: `main/resolver/PeopleConfigLoader.java`, `main/resolver/PeopleDirectory.java`,
     `tres/people/people-nine.yaml`, `tres/people/people-no-sender.yaml`,
@@ -249,7 +249,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     directory); invalid YAML or wrong shape → `UsageException`; `sender` optional.
   - Done when: `mvn test "-Dtest=PeopleDirectoryTest"` → green.
 
-- [ ] **T-19 IdentityResolver**
+- [x] **T-19 IdentityResolver**
   - Covers: EC-4, EC-5, EC-8, EC-9, EC-10, EC-11, D-3, spec §6.2, A-12
   - Files: `main/resolver/IdentityResolver.java`, `main/resolver/OwnerResolution.java`,
     `test/resolver/IdentityResolverTest.java`
@@ -261,7 +261,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     AMBIGUOUS with zero candidates and `UNKNOWN_OWNER`; `@anita` → Anita Desai.
   - Done when: `mvn test "-Dtest=IdentityResolverTest"` → green.
 
-- [ ] **T-20 TaskNormalizer with the reference set** [P]
+- [x] **T-20 TaskNormalizer with the reference set** [P]
   - Covers: EC-1, EC-2, AC-EC-1, AC-EC-2, spec §7.1
   - Files: `main/dedup/TaskNormalizer.java`, `test/dedup/TaskNormalizerTest.java`
   - Depends on: T-01
@@ -271,7 +271,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     case are ignored. If a row cannot be made equal under §7.1, stop and propose a spec change.
   - Done when: `mvn test "-Dtest=TaskNormalizerTest"` → green.
 
-- [ ] **T-21 DedupKey** [P]
+- [x] **T-21 DedupKey** [P]
   - Covers: EC-3, EC-6, spec §7.2
   - Files: `main/dedup/DedupKey.java`, `test/dedup/DedupKeyTest.java`
   - Depends on: T-19, T-20
@@ -280,7 +280,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     different keys; same owner and similar task → equal keys.
   - Done when: `mvn test "-Dtest=DedupKeyTest"` → green.
 
-- [ ] **T-22 ItemProjector** [P]
+- [x] **T-22 ItemProjector** [P]
   - Covers: EC-20, EC-21, EC-22, EC-24, EC-35, D-2, FR-1.13, spec §7.4, A-14
   - Files: `main/dedup/ItemProjector.java`, `main/dedup/MentionView.java`,
     `main/dedup/Projection.java`, `test/dedup/ItemProjectorTest.java`
@@ -297,7 +297,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M5 — Repositories and the `ingest` command
 
-- [ ] **T-23 Person and MeetingNote repositories** [P]
+- [x] **T-23 Person and MeetingNote repositories** [P]
   - Covers: FR-1.4, FR-1.13, spec §3.2, A-5
   - Files: `main/repository/PersonRepository.java`,
     `main/repository/MeetingNoteRepository.java`,
@@ -308,7 +308,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     re-upsert in position order; `notes/x.md` and `./notes/x.md` → one row.
   - Done when: `mvn test "-Dtest=PersistenceRepositoriesTest"` → green.
 
-- [ ] **T-24 ActionItem and Mention repositories** [P]
+- [x] **T-24 ActionItem and Mention repositories** [P]
   - Covers: FR-1.12, FR-1.13, EC-23, FR-4.8 (column), spec §3.3, §7.5
   - Files: `main/repository/ActionItemRepository.java`,
     `main/repository/MentionRepository.java`, `test/repository/PersistenceRepositoriesTest.java`
@@ -320,7 +320,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     items.
   - Done when: `mvn test "-Dtest=PersistenceRepositoriesTest"` → green.
 
-- [ ] **T-25 IngestReport repository** [P]
+- [x] **T-25 IngestReport repository** [P]
   - Covers: FR-1.14, spec §3.3, §11.3
   - Files: `main/repository/IngestReportRepository.java`,
     `test/repository/PersistenceRepositoriesTest.java`
@@ -329,7 +329,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     SKIPPED / WARNING / IGNORED entries round-trips; entry codes outside §11.3 are rejected.
   - Done when: `mvn test "-Dtest=PersistenceRepositoriesTest"` → green.
 
-- [ ] **T-26 IngestService: folder listing, skips and ignored files**
+- [x] **T-26 IngestService: folder listing, skips and ignored files**
   - Covers: FR-1.1, FR-1.2, FR-1.14 (skips, ignored), EC-25, EC-29, NFR-5, NFR-6,
     spec §4.1 rule 5, §7.3 steps 1–3, A-18
   - Files: `main/service/IngestService.java`, `main/service/IngestReport.java`,
@@ -342,7 +342,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     `(meeting_date, file_name)` order; a database error is **not** swallowed.
   - Done when: `mvn test "-Dtest=IngestServiceTest"` → green.
 
-- [ ] **T-27 IngestService: items, dedup, mentions, counts**
+- [x] **T-27 IngestService: items, dedup, mentions, counts**
   - Covers: FR-1.9–FR-1.13, EC-1, EC-3, EC-6, EC-20, EC-21, EC-22, spec §7.3 steps 4–5, §7.5
   - Files: `main/service/IngestService.java`, `test/service/IngestServiceTest.java`,
     `tres/fixtures/open-and-done/…`
@@ -354,7 +354,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     note.
   - Done when: `mvn test "-Dtest=IngestServiceTest"` → green.
 
-- [ ] **T-28 IngestService: warnings and status conflicts**
+- [x] **T-28 IngestService: warnings and status conflicts**
   - Covers: FR-1.14 (warnings), EC-10, EC-11, EC-26, D-2, spec §5.3 (`UNRESOLVED_DUE`), §7.4,
     §11.3
   - Files: `main/service/IngestService.java`, `test/service/IngestServiceTest.java`,
@@ -366,7 +366,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     reopened `STATUS_CONFLICT`; warnings sorted by `(file_name, line_no)`.
   - Done when: `mvn test "-Dtest=IngestServiceTest"` → green.
 
-- [ ] **T-29 IngestSummaryRenderer and IngestCommand**
+- [x] **T-29 IngestSummaryRenderer and IngestCommand**
   - Covers: FR-1.14, FR-1.15, FR-1.16, NFR-3, AC-FR-1.15, spec §10.2 (`ingest`)
   - Files: `main/cli/IngestCommand.java`, `main/cli/render/IngestSummaryRenderer.java`,
     `test/cli/IngestCommandTest.java`
@@ -377,7 +377,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     file → still exit 0; missing folder → exit 2 with a one-line stderr message.
   - Done when: `mvn test "-Dtest=IngestCommandTest,CliLayeringGuardTest"` → green.
 
-- [ ] **T-30 Sample-set smoke ingest**
+- [x] **T-30 Sample-set smoke ingest**
   - Covers: AC-FR-1.1, AC-FR-1.2, AC-EC-25, AC-EC-29, NFR-5
   - Files: `test/integration/SampleSetSmokeTest.java`
   - Depends on: T-29
@@ -386,7 +386,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     `2026-09-19-offsite-draft.txt` ignored and source of no mention.
   - Done when: `mvn test "-Dtest=SampleSetSmokeTest"` → green.
 
-- [ ] **T-31 Idempotent re-ingest and edited notes**
+- [x] **T-31 Idempotent re-ingest and edited notes**
   - Covers: EC-23, FR-1.12, NFR-7, D-7, AC-EC-23
   - Files: `test/integration/ReingestIntegrationTest.java`, `tres/fixtures/edited/2026-09-02-standup.md`
   - Depends on: T-30
@@ -400,7 +400,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M6 — `list` and `done`
 
-- [ ] **T-32 ItemQueryService**
+- [x] **T-32 ItemQueryService**
   - Covers: FR-2.1–FR-2.8, FR-2.10, EC-12, spec §6.3 (`--owner`), §8
   - Files: `main/service/ItemQueryService.java`, `main/service/ItemView.java`,
     `main/service/ListQuery.java`, `test/service/ItemQueryServiceTest.java`,
@@ -415,7 +415,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     last follow-up included.
   - Done when: `mvn test "-Dtest=ItemQueryServiceTest"` → green.
 
-- [ ] **T-33 ItemTableRenderer and ListCommand** 
+- [x] **T-33 ItemTableRenderer and ListCommand** 
   - Covers: FR-2.1, FR-2.3, FR-2.6, FR-2.11, NFR-3, spec §10.2 (`list`)
   - Files: `main/cli/ListCommand.java`, `main/cli/render/ItemTableRenderer.java`,
     `test/cli/ListCommandTest.java`
@@ -428,7 +428,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     `--due-before` / `--status` value → 2.
   - Done when: `mvn test "-Dtest=ListCommandTest"` → green.
 
-- [ ] **T-34 ItemJsonRenderer (`list --json`)** [P]
+- [x] **T-34 ItemJsonRenderer (`list --json`)** [P]
   - Covers: FR-2.9, NFR-7, AC-FR-2.9, spec §10.2 (JSON), A-19
   - Files: `main/cli/render/ItemJsonRenderer.java`, `main/cli/ListCommand.java`,
     `test/cli/ListCommandTest.java`
@@ -439,7 +439,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     exit 0; output uses `\n` only.
   - Done when: `mvn test "-Dtest=ListCommandTest"` → green.
 
-- [ ] **T-35 DoneService and DoneCommand** [P]
+- [x] **T-35 DoneService and DoneCommand** [P]
   - Covers: FR-3.1, FR-3.2, EC-30, AC-FR-3.1, AC-FR-3.2, AC-EC-30, spec §10.2 (`done`)
   - Files: `main/service/DoneService.java`, `main/service/DoneResult.java`,
     `main/cli/DoneCommand.java`, `test/service/DoneServiceTest.java`,
@@ -452,7 +452,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     `list --status done` and not in default `list`.
   - Done when: `mvn test "-Dtest=DoneServiceTest,DoneCommandTest"` → green.
 
-- [ ] **T-36 Manual done stays sticky on re-ingest**
+- [x] **T-36 Manual done stays sticky on re-ingest**
   - Covers: EC-24, AC-EC-24, A-14
   - Files: `test/integration/ManualDoneConflictIntegrationTest.java`,
     `tres/fixtures/later-open-mention/2026-10-20-billing-followup.md`
@@ -469,7 +469,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M7 — `followup` and the Gmail (MCP) drafting step
 
-- [ ] **T-37 MailDraftPort, FileMailDraftAdapter, OwnerSlug, FakeMailDraftPort** [P]
+- [x] **T-37 MailDraftPort, FileMailDraftAdapter, OwnerSlug, FakeMailDraftPort** [P]
   - Covers: FR-4.2 (file, overwrite), FR-4.6, spec §9.3, §9.4
   - Files: `main/mail/MailDraftPort.java`, `main/mail/Draft.java`, `main/mail/DraftRef.java`,
     `main/mail/OwnerSlug.java`, `main/mail/FileMailDraftAdapter.java`,
@@ -483,7 +483,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     `MailDraftPort` has exactly one method, `save` (reflection assertion).
   - Done when: `mvn test "-Dtest=OwnerSlugTest,FileMailDraftAdapterTest,NoSendGuardTest"` → green.
 
-- [ ] **T-38 DraftComposer** [P]
+- [x] **T-38 DraftComposer** [P]
   - Covers: FR-4.2 (recipient, subject), FR-4.3, EC-12 (no due date), spec §9.2, A-16
   - Files: `main/mail/DraftComposer.java`, `test/mail/DraftComposerTest.java`
   - Depends on: T-01
@@ -493,7 +493,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     sorted like `list`; ends `Thanks,\nJordan Lee`, or `Thanks,` alone with no sender.
   - Done when: `mvn test "-Dtest=DraftComposerTest"` → green.
 
-- [ ] **T-39 FollowupService**
+- [x] **T-39 FollowupService**
   - Covers: FR-4.1, FR-4.2, FR-4.5, FR-4.8, EC-31, EC-32, EC-33, EC-36, spec §9.1, D-8
   - Files: `main/service/FollowupService.java`, `main/service/FollowupResult.java`,
     `main/repository/ActionItemRepository.java` (set `last_followup_on`),
@@ -507,7 +507,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     is missing); open items but no email → `NotFoundException` naming the person.
   - Done when: `mvn test "-Dtest=FollowupServiceTest"` → green.
 
-- [ ] **T-40 DraftConsoleRenderer and FollowupCommand**
+- [x] **T-40 DraftConsoleRenderer and FollowupCommand**
   - Covers: FR-4.1–FR-4.5, FR-4.8, EC-31–EC-33, EC-36, AC-FR-4.1–4.5, AC-FR-4.8,
     AC-EC-31–33, AC-EC-36, AC-EC-12 (follow-up part), spec §10.2 (`followup`)
   - Files: `main/cli/FollowupCommand.java`, `main/cli/render/DraftConsoleRenderer.java`,
@@ -540,7 +540,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
 
 ## M8 — Hardening on the full `notes/` sample set
 
-- [ ] **T-42 Sample-set ingest acceptance**
+- [x] **T-42 Sample-set ingest acceptance**
   - Covers: AC-FR-1.1–AC-FR-1.8, AC-FR-1.13, AC-FR-1.14, AC-EC-25–AC-EC-29
   - Files: `test/integration/SampleSetIngestIntegrationTest.java`
   - Depends on: T-30
@@ -552,7 +552,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     AC-EC-25–29 (skips, fallback, decoys, CRLF / front matter counts, ignored `.txt`).
   - Done when: `mvn test "-Dtest=SampleSetIngestIntegrationTest"` → green.
 
-- [ ] **T-43 Sample-set dedup reference set** [P]
+- [x] **T-43 Sample-set dedup reference set** [P]
   - Covers: AC-EC-1, AC-EC-2, AC-EC-3, AC-EC-20, AC-EC-21, AC-EC-22
   - Files: `test/integration/SampleSetDedupIntegrationTest.java`
   - Depends on: T-30
@@ -562,7 +562,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
     two items (AC-EC-3); AC-EC-20/21/22 assertions.
   - Done when: `mvn test "-Dtest=SampleSetDedupIntegrationTest"` → green.
 
-- [ ] **T-44 Sample-set owners and dates; no people config** [P]
+- [x] **T-44 Sample-set owners and dates; no people config** [P]
   - Covers: AC-EC-4–AC-EC-19, AC-EC-35, AC-FR-1.16, AC-EC-11 (no config)
   - Files: `test/integration/SampleSetOwnersDatesIntegrationTest.java`,
     `test/integration/SampleSetNoPeopleIntegrationTest.java`
@@ -577,7 +577,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
   - Done when: `mvn test "-Dtest=SampleSetOwnersDatesIntegrationTest,SampleSetNoPeopleIntegrationTest"`
     → green.
 
-- [ ] **T-45 Error output, determinism, notes untouched** [P]
+- [x] **T-45 Error output, determinism, notes untouched** [P]
   - Covers: NFR-4, NFR-6, NFR-7, AC-NFR-3, AC-NFR-4, AC-NFR-6, AC-NFR-7, AC-FR-2.4–2.8
     (sample set)
   - Files: `test/cli/ErrorOutputTest.java`, `test/cli/DeterminismTest.java`,
@@ -593,7 +593,7 @@ see them fail, write the code, run "Done when". Tick a task only when that comma
   - Done when: `mvn test "-Dtest=ErrorOutputTest,DeterminismTest,NotesUntouchedTest,ListCommandTest"`
     → green.
 
-- [ ] **T-46 Packaged-jar test: performance and offline**
+- [x] **T-46 Packaged-jar test: performance and offline**
   - Covers: NFR-1, NFR-2, AC-NFR-1, AC-NFR-2, AC-FR-4.6, spec §12.6, D-6
   - Files: `test/integration/PackagedJarIT.java`, `pom.xml` (failsafe config),
     `res/application.properties` (start-up tuning, only if needed)
