@@ -1,0 +1,2 @@
+# notes/ is fixed test input: store and check out byte-for-byte (keeps CRLF and binary files intact)
+notes/** -text
