@@ -42,7 +42,29 @@ java -jar target/actiontrack-<version>.jar <args>          # run packaged CLI
 
 ## Layout
 
-Package structure: to be filled in after docs/spec.md is approved.
+Package structure (see docs/spec.md §1). Base package `com.example.actiontrack` (placeholder
+until the real groupId is known). Dependencies point one way: `cli -> service -> parser |
+resolver | dedup | repository | mail`.
+
+- `…` — `ActionTrackApplication` (Spring Boot entry point, sets the exit code).
+- `….cli` — picocli commands (`RootCommand`, `IngestCommand`, `ListCommand`, `DoneCommand`,
+  `FollowupCommand`), `GlobalOptions`, `ExitCodes`, `CliExceptionHandler`. Delegate only.
+- `….cli.render` — output formatting only: ingest summary, item table, JSON, draft console output.
+- `….service` — use cases (`IngestService`, `ItemQueryService`, `DoneService`,
+  `FollowupService`), `TodayProvider`, result records, `UsageException`, `NotFoundException`.
+- `….parser` — pure note parsing: `NoteReader`, `MarkdownMasker`, `FrontMatterParser`,
+  `NoteHeaderParser`, `ActionItemScanner`, `TableParser`, `OwnerPhraseParser`,
+  `DuePhraseExtractor`.
+- `….resolver` — `MeetingDateParser`, `DateExpressionGrammar`, `DueDateResolver`,
+  `IdentityResolver`, `PeopleDirectory`, `PeopleConfigLoader`.
+- `….dedup` — `TaskNormalizer`, `DedupKey`, `ItemProjector`.
+- `….repository` — `DatabaseProvider` (SQLite + Flyway) and `JdbcClient` repositories for
+  person, meeting note, action item, mention, ingest report.
+- `….mail` — `MailDraftPort`, `FileMailDraftAdapter` (writes `drafts/*.md`), `DraftComposer`,
+  `OwnerSlug`. No send method, no Gmail/MCP client.
+- `….config` — `ClockConfig` (`Clock` bean), `AppPaths`.
+- Tests: `FakeMailDraftPort` in `src/test/…/mail`; fixtures in `src/test/resources/fixtures/`
+  and `src/test/resources/people/`; Flyway scripts in `src/main/resources/db/migration/`.
 
 ## Ask before assuming
 
